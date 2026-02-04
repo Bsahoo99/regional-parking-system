@@ -1,0 +1,31 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Log Parking Tickets</title>
+  <link rel="stylesheet" type="text/css" href="{% static 'style.css' %}">
+</head>
+<body>
+    <h1>Log a Parking Ticket</h1>
+    <form method="post">
+
+        <label for="time">Date/Time:</label>
+        <input type="datetime-local" name="time" required>
+        <br>
+        <label for="street_address">Street Address:</label>
+        <input type="text" name="street_address" required>
+        <br>
+        <label for="region">Region:</label>
+        <select name="region">
+            {% for region in regions %}
+            <option value="{{ region.id }}">{{ region.name }}</option>
+            {% endfor %}
+        </select>
+        <br>
+        <input type="submit" value="Submit">
+        {% csrf_token %}
+    </form>
+    <br>
+    <a href="{% url 'history' %}">View History</a>
+</body>
+</html>

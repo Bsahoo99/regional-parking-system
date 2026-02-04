@@ -1,0 +1,15 @@
+
+/* Apply styles for a maximum width of 320px and center the content */
+body {
+    max-width: 320px;
+    margin: 0 auto;
+}
+
+/* Style ticket information in red using a monospaced font */
+table {
+    font-family: monospace;
+}
+
+th, td {
+    color: red;
+}

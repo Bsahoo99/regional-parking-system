@@ -1,0 +1,43 @@
+{% load static%}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Parking Ticket History</title>
+  <link rel="stylesheet" type="text/css" href="{% static 'style.css' %}">
+</head>
+<body>
+    <h1>Parking Ticket History</h1>
+    <form method="post">
+        
+        <label for="region">Region:</label>
+        <select name="region">
+            {% for region in regions %}
+            <option value="{{ region.id }}">{{ region.name }}</option>
+            {% endfor %}
+        </select>
+        <br>
+        <label for="day_of_week">Day of the Week:</label>
+        <input type="text" name="day_of_week" required>
+        <br>
+        <input type="submit" value="Submit">
+        {% csrf_token %}
+    </form>
+    <br>
+    <a href="{% url 'home' %}">Log Another Ticket</a>
+    <br><br>
+    <table>
+        <tr>
+            <th>Street Address</th>
+            <th>Time</th>
+            <th>Date</th>
+        </tr>
+        {% for ticket in tickets %}
+        <tr>
+            <td>{{ ticket.street_address }}</td>
+            <td>{{ ticket.time|time:"H:i" }}</td>
+            <td>{{ ticket.time|date:"m/d/Y" }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
