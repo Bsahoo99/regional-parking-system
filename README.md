@@ -14,7 +14,7 @@ Tickets are submitted with a region dropdown populated from the database. The da
 ## Project Structure
 
 ```
-project-4-django-regional-parking-system/
+regional-parking-system/
 ├── manage.py
 ├── pyproject.toml
 ├── poetry.lock
